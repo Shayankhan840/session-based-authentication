@@ -2,7 +2,8 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import connectDB from "./src/config/database.js";
-
+import session from "express-session";
+ import  authRoutes from "./src/modules/auth/routes/auth.routes.js";
 dotenv.config();
 
 const app = express();
@@ -27,6 +28,8 @@ app.use(
     },
   }),
 );
+
+app.use("/api", authRoutes);
 
 connectDB();
 const PORT = process.env.PORT || 3000;
